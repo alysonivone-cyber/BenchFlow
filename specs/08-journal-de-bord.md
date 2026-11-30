@@ -213,7 +213,31 @@ Je n'ai pas fait de commit pendant cette période : j'ai surtout vérifié les s
 
 **Relecture des specs (fin d'après-midi) :** les specs ont été relues une par une avec l'assistant pour retirer les phrases périmées et combler les manques : `05` (`33c04ce`), `06` (`f2d28f8`), `03` (`76840d8`, `400c8fc`, `164f0c0`, `349adcf`), `04` (`ec55c30`), `08` (`5808095`, `5ba8075`), `02` (`95cbda9`), `07` (`41a37f2`), README (`cc22364`) et `00-index` (`4e41be0`), puis la confrontation avec `vite.config.ts`, `database.ts`, `package.json` et `pdfExtractor.ts` (`fdf4dd7`, `be1da31`). Elle a fait apparaître 11 commits absents de `03` : 9 du 11 novembre et 2 du 25 octobre, créés sur GitHub.
 
-**Encore à faire :** décider d'I-04 et d'I-06 (sinon feuille de route) ; Lighthouse (D-01, D-04) ; polish ; dernier test hors ligne sur le build final ; gel du code au plus tard le lundi 30 novembre. Le critère TECH-01 « un échec de stockage affiche un message » n'a pas été testé : seul l'effacement du stockage l'a été (T18), voir `06`.
+**Encore à faire :** Lighthouse (D-01, D-04) ; polish ; dernier test hors ligne sur le build final ; gel du code au plus tard le lundi 30 novembre (fait le 30 novembre : voir l'entrée suivante). Le critère TECH-01 « un échec de stockage affiche un message » n'a pas été testé : seul l'effacement du stockage l'a été (T18), voir `06`.
+
+## 30 novembre 2026 — Tests manuels, audit Lighthouse, lecteur d'écran, dernières retouches et gel du code
+
+**Objectif :** terminer les vérifications prévues avant le gel du code, sans ajouter de fonction.
+
+**Réalisation :**
+- base de départ : `git status`, 55 tests, build (13 entrées de précache) ;
+- deux PDF de test fabriqués avec l'assistant et importés dans l'application : un protocole en français (cas 2) et un protocole avec avertissements (cas 8). Les résultats attendus avaient été calculés avant l'essai, en exécutant le code de l'extracteur sur le texte des PDF ;
+- test hors ligne d'une adresse inconnue (TECH-04) ;
+- audit Lighthouse (D-01, D-04) dans Chrome en navigation privée ;
+- lecteur d'écran (DT-21) avec Narrator de Windows ;
+- `2f9e428` — `docs(pdf)` : commentaire au-dessus de `isNoise` ;
+- `79ec66a` — `fix(minuteur)` : le champ de durée n'affiche plus de zéro initial (`010`), une ligne dans `TimerView.tsx` ;
+- `20b35fd` — `test(pdf)` : les deux PDF de test et leurs résultats attendus, dans `docs/tests-pdf/` ;
+- `bda62de` — `chore` : `.gitattributes` (`*.pdf binary`), pour que Git ne modifie pas les fins de ligne des PDF ;
+- tag `v1.0` sur `79ec66a`, dernier commit de code, poussé avec les quatre commits.
+
+**Problème rencontré :** j'ai d'abord testé Narrator sur la mauvaise pastille (celle de la durée au lieu du bouton rond des étapes). En relisant DT-21 dans `04`, j'ai retrouvé le bon élément, et le test a réussi. Le test a aussi montré que la pastille de durée n'est pas lue par Narrator ; la cause n'est pas identifiée.
+
+**Décisions :** pas de correctif à la veille du gel pour le contraste de deux textes secondaires, le poids du logo, la pastille de durée non lue, le libellé « Delete protocol » et l'affichage « ~ — min » : ils sont documentés dans `06`.
+
+**Tests :** 55 tests unitaires, `tsc -b` et `vite build` réussis après les retouches. Détail dans `specs/05` (T30 à T34).
+
+**Encore à faire :** test hors ligne rapide sur le build final et réinstallation de l'application ; relecture du code, ligne par ligne, pour l'oral.
 
 ## Modèle à réutiliser pour les prochaines séances
 

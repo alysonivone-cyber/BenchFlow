@@ -113,6 +113,22 @@ Un build réussi a été observé le 28 octobre 2026. Pour les tests futurs, con
 | Intégration continue (D-02), commit `83c4665` | Exécution n° 1 sur GitHub Actions : build et 55 tests réussis sous Linux (Ubuntu, Node 22) en 30 secondes. Capture d'écran versionnée : `docs/captures/ci-run-1-2026-11-25.webp` |
 | Observation en développement | Après modification de `main.tsx` pendant que le serveur de développement tourne, la console affiche « You are calling ReactDOMClient.createRoot() on a container that has already been passed to createRoot() » : le rechargement à chaud ré-exécute le point d'entrée. Sans effet sur l'application construite ; un rafraîchissement de la page l'efface |
 
+### Résultats du 30 novembre 2026 (tests manuels, Lighthouse, lecteur d'écran, dernières retouches)
+
+| Vérification | Résultat |
+|---|---|
+| Base de départ | `git status -sb` : `main` aligné sur `origin/main` ; `npm.cmd run test` : 55 tests réussis (9 fichiers) ; `npm.cmd run build` : réussi, 13 entrées de précache. Refait dans l'environnement de l'assistant sur une archive du dépôt : 55 tests, build réussi, mêmes noms de fichiers générés (`index-GzAmxS7F.js`) |
+| PDF en français (cas 2), `test-francais-oignon.pdf` | Importé dans Edge : titre, description, objectif et résultats attendus corrects ; 5 lignes de matériel avec leurs quantités ; durée du protocole « ~ 20 minutes » ; 4 étapes ; durées de 5 min (étape 1) et 10 min (étape 3, « (10 minutes) » reste dans le titre) ; « Remarque : » conservée dans les instructions de l'étape 2 et « Attention : » dans celles de l'étape 4. Conforme aux résultats attendus, calculés avant l'essai en exécutant le code de `parse()` sur le texte du PDF |
+| PDF avec avertissements (cas 8), `test-warnings-microscope.pdf` | 3 étapes ; matériel (2 lignes) importé ; les lignes « Warning: », « Safety: » et « Caution: » sont conservées dans les instructions de leur étape ; le texte de la section « Notes » est dans la description de l'étape 3. **Limite confirmée** : les deux puces placées sous un intitulé « Warnings » isolé ne sont importées nulle part (section ignorée, voir `06`) |
+| Hors ligne, adresse inconnue (TECH-04) | Edge, build de production, limitation « Hors ligne » des outils de développement dans l'onglet testé, rechargement de l'accueil puis `/protocols/inconnu` : « Protocol not found. » s'affiche ; 7 requêtes, toutes servies par le service worker, 0 o transféré |
+| Audit Lighthouse (D-01, D-04) | Lighthouse 13 dans Chrome en navigation privée, build de production sur `localhost:4173`, page d'accueil : Performance 88, Accessibility 95, Best practices 100, SEO 83. Points signalés : logo PNG de 326 Ko (`benchflow-logo`), contraste insuffisant de deux textes secondaires de l'accueil, pas de meta description, `robots.txt` « invalide » (le serveur de preview renvoie `index.html` pour cette adresse). Aucun correctif appliqué : voir `06` |
+| Lecteur d'écran, bouton des étapes (DT-21) | Narrator de Windows (voix française), protocole en français, `Tab` jusqu'au bouton d'une étape. Étape fermée : « Préparer la lame, Open step, triangle d'expansion réduit, step 1/4 ». Étape ouverte : « Observer au microscope, Close step, triangle d'expansion développé, step 3/4 ». Le texte caché change avec l'état et l'état est annoncé sans dépendre de la couleur. La voix française lit un texte anglais : la page déclare `lang="en"`, le changement de voix dépend des voix installées sur le poste |
+| Lecteur d'écran, pastilles de la vue session | En lecture avec Narrator : « Materials (3 items) » et « 0/6 steps completed » sont lues ; la pastille de durée (« ~ 3 min », « ~ — min ») est **sautée**. Cause non identifiée : les quatre pastilles utilisent le même composant `Chip`. Voir `06` |
+| Champ de durée du minuteur | Défaut `010` reproduit (saisie `0`, `1`, `0` : le champ affiche `0`, `01`, `010`) par un essai hors du dépôt (jsdom) ; avec la correction : champ vide, `1`, `10`. Correction d'une ligne dans `TimerView.tsx` (commit `79ec66a`), vérifiée à la main dans Edge (serveur de développement) : vide, `1`, `10`, puis `00:10` à l'affichage |
+| Commentaire d'`isNoise` | Commit `2f9e428` : 6 lignes de commentaire, aucune ligne de code modifiée |
+| Après les retouches | `npm.cmd run test` : 55 tests réussis ; `npm.cmd run build` : réussi |
+| Pas encore testé | Test hors ligne sur le build final (à refaire après le gel), téléphone, autres navigateurs, échec d'écriture isolé (TECH-01), PDF en colonnes ou en tableaux |
+
 ## 4. Matrice de tests fonctionnels
 
 | ID | Scénario | Résultat attendu | Statut |
@@ -146,6 +162,11 @@ Un build réussi a été observé le 28 octobre 2026. Pour les tests futurs, con
 | T27 | Notifications système bloquées dans le navigateur (cahier NOTIF-01) | Alerte dans l'application ; le blocage est expliqué | Réussi à la main le 25/11 (Edge) : bannière « Timer ... is complete » affichée et message « System notifications are blocked: the in-app alert and sound remain active. » ; avec le son du site également bloqué, même affichage (l'audio est alors coupé par le navigateur) |
 | T28 | Terminer une session (cahier WORK-01) | Progression 4/4 et état terminé | Réussi à la main le 25/11 : bouton « Complete Experiment » à la dernière étape ; la liste affiche « Completed · Step 4/4 · 100% » avec « View Session » à la place de « Resume Session » |
 | T29 | Installer l'application (cahier TECH-02) | Elle s'ouvre dans sa propre fenêtre | Réussi à la main le 25/11 (Edge, build `vite preview` sur localhost:4173) : invitation « Installer l'appli BenchFlow », fenêtre sans barre d'adresse, données présentes |
+| T30 | Adresse inconnue hors ligne (cahier TECH-04) | Message « Protocol not found. » sans réseau | Réussi à la main le 30/11 (build de production, Edge, 7 requêtes servies par le service worker). Les cartes sans contenu (résultats attendus, matériel d'une étape) restent vides, sans message : voir `06` |
+| T31 | Importer un PDF en français (cas 2) | Titre, matériel, durées et étapes corrects | Réussi à la main le 30/11 (`test-francais-oignon.pdf`, 4 étapes, durées de 5 et 10 minutes) |
+| T32 | Importer un PDF avec avertissements (cas 8) | Les avertissements ne deviennent pas des étapes | Réussi à la main le 30/11 (`test-warnings-microscope.pdf`, 3 étapes), avec la limite connue : les puces d'une section « Warnings » isolée sont perdues |
+| T33 | Lire une étape avec un lecteur d'écran (DT-21) | Nom, action et état du bouton annoncés | Réussi à la main le 30/11 (Narrator, Edge) : « Open step » / « Close step », réduit / développé. La pastille de durée n'est pas lue : voir `06` |
+| T34 | Audit Lighthouse (D-01, D-04) | Rapport d'accessibilité et de performance | Réalisé le 30/11 : 88, 95, 100 et 83 ; aucun correctif ; voir `06` |
 
 ## 5. Cas de test spécifiques au lecteur PDF
 
@@ -162,18 +183,18 @@ Créer un jeu de PDF de démonstration avec résultats attendus connus :
 
 Pour chaque document, comparer : **texte source → sortie du parseur → protocole affiché**. Documenter les divergences et conserver les fichiers de test non sensibles.
 
-### Où en est chaque cas (25 novembre 2026)
+### Où en est chaque cas (état du 30 novembre 2026)
 
 | Cas | Statut |
 |---|---|
 | 1. PDF simple | Vérifié : T08 et T09 (PDF vitamine C), T04 (PDF fraises) |
-| 2. PDF français | Non testé : seuls des PDF en anglais ont été essayés ; le code reconnaît les intitulés français |
+| 2. PDF français | Vérifié le 30 novembre : `test-francais-oignon.pdf`, T31 |
 | 3. Instructions sur plusieurs lignes | Vérifié : T10 (coupures de page et pieds de page répétés) |
-| 4. Liste de matériel à puces | Matériel affiché dans T02 et T08 ; quantités non vérifiées une à une |
+| 4. Liste de matériel à puces | Matériel affiché dans T02 et T08 ; quantités vérifiées le 30 novembre sur le PDF français (5 lignes avec quantités, T31) |
 | 5. Durées dans le texte | Vérifié le 22 novembre (durées de 5, 15, 10, 10 et 20 minutes ; un défaut corrigé) ; une étape sans durée affiche « ~ — min » |
 | 6. PDF multicolonnes | Non testé (limite documentée dans `06`) |
 | 7. PDF scanné | Vérifié : T05 |
-| 8. PDF contenant des avertissements | Non testé sur un PDF ; relevé dans le code : « Warning: » et « Safety: » restent dans les instructions de l'étape, un intitulé « Warnings » seul est ignoré avec ses lignes (voir `06`) |
+| 8. PDF contenant des avertissements | Vérifié le 30 novembre : `test-warnings-microscope.pdf`, T32. « Warning: », « Safety: » et « Caution: » restent dans les instructions de l'étape ; les lignes d'une section « Warnings » isolée sont ignorées (voir `06`) |
 
 ## 6. Exemple de fiche de bug
 
@@ -228,11 +249,24 @@ Tests faits à la main dans Edge sur le build de production (`npm run build`, `n
 
 Constats mineurs, non corrigés dans la V1 :
 
-- Le champ de durée du timer peut afficher `010` après une saisie commençant par un zéro ; le fonctionnement n'est pas affecté.
+- Le champ de durée du timer affichait `010` après une saisie commençant par un zéro ; le fonctionnement n'était pas affecté. **Corrigé le 30 novembre** (commit `79ec66a`) : le champ reste vide quand la valeur est 0.
 - Sur la carte d'une session, le bouton « Delete protocol » supprime le protocole et, en cascade, ses sessions, notes et timers (avec confirmation) ; son libellé pourrait être plus explicite.
 - Une étape sans durée estimée affiche « ~ — min ».
 
 Précaution de test : un second `vite preview` démarre sur le port 4174 si le port 4173 est déjà pris, et les données du navigateur sont séparées par port. Pour éviter la confusion, lancer `npm run preview -- --port 4173 --strictPort`.
+
+## Identifiants D, L et R
+
+Les codes D-01, D-02, D-04, L-01, L-02, R-01 et R-03 ne viennent pas du cahier des fonctionnalités : ils désignent les éléments de ma liste de travail personnelle du 11 au 29 novembre 2026 (mon calendrier de fin de projet). Je les reprends ici parce qu'ils apparaissent dans les specs, les commits et le journal.
+
+| Code | Intitulé dans ma liste | Réalisé |
+|---|---|---|
+| L-01 | Écran allumé pendant une session (Wake Lock) | 25 novembre (T25) |
+| L-02 | Temps restant dans le titre de l'onglet | 22 novembre (T14) |
+| R-01 | Écran d'erreur global | 25 novembre (T24) |
+| R-03 | Indicateur « Notes enregistrées » | 22 novembre |
+| D-01 et D-04 | Lighthouse : accessibilité et rapport | 30 novembre (T34) |
+| D-02 | CI GitHub | 25 novembre (T26) |
 
 ## Correspondance entre le cahier, le code et les tests
 
@@ -250,9 +284,10 @@ Ce tableau relie chaque fonction du cahier des fonctionnalités (non modifié) a
 | TECH-01 Persistance et fiabilité | `src/db/database.ts`, `src/types/models.ts`, `src/components/ErrorBoundary.tsx`, `src/main.tsx` | `ErrorBoundary.test.ts` | T13, T18, T24 ; échec d'écriture isolé non testé (voir `06`) |
 | TECH-02 Application installable | `vite.config.ts` (manifeste et icônes) | aucun | T29 |
 | TECH-03 Affichage mobile | `src/components/Layout.tsx`, `src/components/ui.ts`, `src/styles.css` | aucun | vérification à 375 px du 22 novembre |
-| TECH-04 Hors ligne | `vite.config.ts` (service worker), `src/db/database.ts` | aucun | T17, T22 |
+| TECH-04 Hors ligne | `vite.config.ts` (service worker), `src/db/database.ts` | aucun | T17, T22, T30 |
 | L-01 Écran allumé (extension de TIME-01 et WORK-01) | `src/features/sessions/useWakeLock.ts`, `SessionPages.tsx` | aucun | T25 |
 | L-02 Titre de l'onglet (extension de TIME-01) | `src/features/timer/tabTitle.ts` | `tabTitle.test.ts` | T14 |
 | R-01 Écran d'erreur (extension de TECH-01) | `src/components/ErrorBoundary.tsx`, `src/main.tsx` | `ErrorBoundary.test.ts` | T24 |
 | D-02 Intégration continue | `.github/workflows/ci.yml` | les 55 tests, exécutés à chaque push | T26 |
+| D-01 et D-04 Audit Lighthouse | aucun changement de code | sans objet | T34 |
 | CHECK-01, DASH-01, SYNC-01, ACCT-01, COLL-01, AI-01 | non réalisés (hors V1) | sans objet | voir `06` |

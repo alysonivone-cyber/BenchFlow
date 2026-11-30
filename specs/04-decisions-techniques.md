@@ -230,6 +230,8 @@ La date d'un commit est celle de l'enregistrement, pas celle de l'écriture du c
 
 **Alternatives écartées :** garder le texte visible (plus explicite pour un nouvel utilisateur, mais plus chargé) ; deux gris différents selon l'état (une couleur de plus sans information utile).
 
+**Vérification au lecteur d'écran (30 novembre 2026) :** avec Narrator (Windows, voix française), `Tab` atteint le bouton de chaque étape. Étape fermée : « Préparer la lame, Open step, triangle d'expansion réduit, step 1/4 ». Étape ouverte : « Observer au microscope, Close step, triangle d'expansion développé, step 3/4 ». Le texte caché change donc avec l'état, et l'état est annoncé sans dépendre de la couleur (voir `05`, T33).
+
 **Limite :** sans mot visible, la découvrabilité repose sur la flèche et sur le fait que toute la ligne de l'étape est cliquable.
 
 **Validation :** `tsc -b`, `vite build` et 47 tests réussis ; rendu vérifié sur les protocoles de démonstration et sur un protocole importé (commit `93bccc9`). Navigation au clavier vérifiée le 22 novembre 2026 (`Tab` atteint la pastille, `Entrée` et `Espace` ouvrent et ferment l'étape, contour de focus visible). **Reste à vérifier** avant le gel du code (au plus tard le 30 novembre) : lecteur d'écran.

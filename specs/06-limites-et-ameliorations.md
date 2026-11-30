@@ -27,10 +27,10 @@
 - les fichiers invalides ou trop lourds : un fichier texte renommé en .pdf est refusé (« Invalid PDF structure. »), de même qu'un PDF de plus de 15 Mo (« Select a PDF smaller than 15 MB. ») ; tests T06 et T07 dans `05` ;
 - les mises en page en colonnes ou en tableaux : l'ordre des lignes peut être mélangé ;
 - les étapes non numérotées ou numérotées dans un autre style : si aucune étape fiable n'est trouvée, l'application le dit et invite à saisir les étapes à la main ;
-- les avertissements présentés comme une section (« Warnings », « Safety », « Precautions », « References », « Appendix », « Quality control ») : l'intitulé ouvre une section volontairement ignorée, dont les lignes ne sont pas importées jusqu'à l'étape suivante ; seules les lignes commençant par « Note: », « Observation: », « Warning: » ou « Safety: » (au singulier, avec deux-points) sont conservées. Relevé dans le code, pas encore essayé sur un PDF ;
+- les avertissements présentés comme une section (« Warnings », « Safety », « Precautions », « References », « Appendix », « Quality control ») : l'intitulé ouvre une section volontairement ignorée, dont les lignes ne sont pas importées jusqu'à l'étape suivante ; seules les lignes commençant par « Note: », « Observation: », « Warning: » ou « Safety: » (au singulier, avec deux-points) sont conservées. Confirmé sur un PDF de test le 30 novembre (cas 8 dans `05`, T32) : les deux puces placées sous un intitulé « Warnings » isolé ne sont importées nulle part ;
 - une liste numérotée à l'intérieur d'une étape : un élément qui porte le numéro attendu pour l'étape suivante et ne se termine pas par un point est pris pour une nouvelle étape ;
 - les en-têtes et pieds de page propres à un document : seuls les numéros de page et quelques phrases des PDF de test (fonction `isNoise` de `pdfExtractor.ts`) sont filtrés ; l'en-tête répété d'un autre document serait lu comme une ligne de texte ;
-- les PDF en français : le code reconnaît les intitulés français, mais seuls des PDF en anglais ont été essayés (cas 2 dans `05`, non testé) ;
+- les PDF en français : un PDF de test a été importé correctement le 30 novembre (cas 2 dans `05`, T31) ; un seul document a été essayé, d'autres mises en page peuvent se comporter autrement ;
 - **une étape sans aucune instruction est supprimée sans message** : le choix évite de créer des étapes vides, mais l'utilisatrice n'est pas prévenue du nombre d'étapes retirées ;
 - une mise en page inconnue peut donner un résultat incomplet sans aucune erreur : le protocole importé doit être relu et corrigé avec le PDF d'origine sous les yeux (correction d'une étape : T11 dans `05`, réussi le 25 novembre).
 
@@ -72,11 +72,13 @@
 
 **Résolu le 11 novembre :** pdf.js est chargé à la demande (DT-11), l'avertissement de taille a disparu.
 
-**Reste possible :** découpage du code par écran, audit Lighthouse (prévu avant le gel du code).
+**Audit Lighthouse du 30 novembre (build de production, accueil) :** Performance 88, Accessibility 95, Best practices 100, SEO 83 (détail dans `05`, T34). Le point principal côté performance est le logo PNG de 326 Ko affiché sur l'accueil : le convertir en WebP demanderait d'adapter le précache (`globPatterns` n'inclut pas `webp`), donc rien n'a été changé avant le gel. Le SEO n'est pas un objectif d'une application locale sans compte : pas de meta description, et le `robots.txt` « invalide » vient du serveur de preview, qui renvoie `index.html` pour cette adresse. **Reste possible :** images plus légères, découpage du code par écran.
 
 ## 6. Compatibilité et accessibilité
 
-**À vérifier :** contrastes et labels de formulaires (audit Lighthouse prévu), navigation au clavier sur les écrans autres que la pastille des étapes, lecteurs d'écran, autres navigateurs et vrai téléphone (l'installation n'a été testée que dans Edge).
+**À vérifier :** navigation au clavier sur les écrans autres que la liste des étapes, lecteur d'écran sur d'autres écrans que ceux essayés le 30 novembre, autres navigateurs et vrai téléphone (l'installation n'a été testée que dans Edge).
+
+**Audit Lighthouse et lecteur d'écran du 30 novembre :** Accessibility 95. Le seul point signalé est le contraste de deux textes secondaires de la page d'accueil (couleurs secondaires définies dans `styles.css`, partagées par plusieurs écrans) : non corrigé avant le gel, car changer ces couleurs modifie l'aspect de l'application. Avec Narrator (Windows, voix française), le bouton de chaque étape est annoncé avec son nom, « Open step » ou « Close step », et son état (réduit ou développé) ; les pastilles « Materials (… items) » et « … steps completed » sont lues, mais la pastille de durée (« ~ N min », « ~ — min ») est sautée : cause non identifiée, les quatre pastilles utilisent le même composant `Chip`. La voix française lit un texte anglais (la page déclare `lang="en"`).
 
 **Déjà vérifié :** affichage à 375 px (22 novembre, émulation d'appareil dans Edge, pas un téléphone réel) ; navigation au clavier sur la pastille grise des étapes (22 novembre) ; notifications système accordées et bloquées (T19, T27) ; installation de l'application (T29).
 
@@ -84,7 +86,7 @@
 
 **Évolutions :** audit d'accessibilité, tests multi-appareils et retours d'utilisateurs en laboratoire.
 
-**Constats mineurs de l'interface, non corrigés dans la V1 (25 novembre) :** le champ de durée du timer peut afficher `010` après une saisie commençant par un zéro ; sur la carte d'une session, le bouton « Delete protocol » supprime le protocole et, en cascade, ses sessions, notes et timers (avec confirmation), son libellé pourrait être plus explicite ; une étape sans durée estimée affiche « ~ — min ». Voir `05`.
+**Constats mineurs de l'interface (25 novembre ; le champ `010` a été corrigé le 30 novembre, les autres constats ne sont pas corrigés dans la V1) :** le champ de durée du timer affichait `010` après une saisie commençant par un zéro (corrigé, commit `79ec66a`) ; sur la carte d'une session, le bouton « Delete protocol » supprime le protocole et, en cascade, ses sessions, notes et timers (avec confirmation), son libellé pourrait être plus explicite ; une étape sans durée estimée affiche « ~ — min » ; les cartes « Expected Results » (page du protocole) et « Required Materials » (vue d'une étape) s'affichent vides, sans message, quand le contenu est absent : seul le cas d'un protocole ou d'une session introuvable est signalé (T30). Voir `05`.
 
 ## 7. Fiabilité scientifique
 
@@ -104,6 +106,7 @@ Les erreurs d'extraction ne doivent jamais être masquées par des valeurs inven
 | Fait (25/11) | Écran d'erreur global (extension de TECH-01) | Évite une page blanche ; limites en section 3 |
 | Fait (25/11) | Écran maintenu allumé (extension de TIME-01 et WORK-01) | Confort en laboratoire ; dépend du navigateur |
 | Fait (25/11) | Intégration continue (GitHub Actions) | Build et tests vérifiés sur une machine propre |
+| Fait (30/11) | Audit Lighthouse et test au lecteur d'écran | Résultats et limites en sections 5 et 6 ; aucun correctif visuel avant le gel |
 | Fait (18/11) | Timers multiples et indépendants | Étiquettes et alertes globales (DT-19, DT-20) |
 | V2 | OCR local et prise en charge des PDF complexes | Complexité importante |
 | Hors V1 | Backend et API IA distante | Incompatible avec la contrainte actuelle |

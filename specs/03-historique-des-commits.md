@@ -1,8 +1,8 @@
 # 03 — Historique des commits et chronologie du développement
 
 **Projet :** BenchFlow — Experimental Workflow Companion  
-**Période documentée :** 20 octobre – 25 novembre 2026  
-**Dernière mise à jour documentaire :** 25 novembre 2026  
+**Période documentée :** 20 octobre – 30 novembre 2026  
+**Dernière mise à jour documentaire :** 30 novembre 2026  
 **Document complémentaire :** `08-journal-de-bord.md`
 
 **Objectif :** documenter l'évolution du projet BenchFlow, les différentes étapes de développement, les décisions techniques, les difficultés rencontrées ainsi que le suivi des versions Git.
@@ -370,6 +370,21 @@ Aucun commit n'a été fait entre le 12 et le 16 novembre : les séances de nett
 | `be1da31` | `docs` | Revue de `05` et `06` face à `pdfExtractor.ts` : avertissements, listes numérotées, filtre d'en-têtes, PDF français non testé, heure de DT-17 |
 
 Les commits qui enregistrent les révisions suivantes des specs (dont celui de cette section) ne sont pas listés ici (voir `git log`) : un hash ne peut pas figurer dans le commit qui le crée.
+
+## 4 octies. 30 novembre 2026 — Tests manuels, audit Lighthouse et dernières retouches
+
+### Commits du 30 novembre 2026
+
+| Commit | Message | Contenu |
+|---|---|---|
+| `2f9e428` | `docs(pdf)` | Commentaire au-dessus de `isNoise` (numéros de page et phrases des PDF de test) |
+| `79ec66a` | `fix(minuteur)` | Champ de durée du minuteur : plus de zéro initial (`010`), une ligne dans `TimerView.tsx` |
+| `20b35fd` | `test(pdf)` | Les deux PDF de test (français, avertissements) et leurs résultats attendus, dans `docs/tests-pdf/` |
+| `bda62de` | `chore` | `.gitattributes` : les PDF sont traités comme des fichiers binaires |
+
+Le tag `v1.0` est posé sur `79ec66a`, dernier commit de code : le code est gelé. Les commits suivants ne modifient que les specs et le README (voir `git log`).
+
+Note : `20b35fd` a été fait avant que `.gitattributes` n'existe ; Git a alors traité les deux PDF comme du texte (avertissement sur les fins de ligne). Le contenu enregistré est correct, et `bda62de` évite que Git ne les réécrive lors d'un futur clone ou d'une récupération des fichiers.
 
 ---
 

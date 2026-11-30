@@ -1,14 +1,14 @@
 # BenchFlow — Index des spécifications complémentaires
 
-**État documentaire : 25 novembre 2026**  
+**État documentaire : 30 novembre 2026**  
 Ce dossier complète le README et le cahier des fonctionnalités **déjà rédigés**, sans les remplacer.
 
 | Document | Contenu |
 | --- | --- |
 | `02-architecture-technique.md` | Architecture, données, composants et PWA |
-| `03-historique-des-commits.md` | Chronologie du 20 octobre au 25 novembre, commits et méthode de traçabilité |
+| `03-historique-des-commits.md` | Chronologie du 20 octobre au 30 novembre, commits et méthode de traçabilité |
 | `04-decisions-techniques.md` | Choix technologiques et compromis (DT-01 à DT-26) |
-| `05-tests-et-validation.md` | Tests, anomalies et critères de validation |
+| `05-tests-et-validation.md` | Tests, anomalies, critères de validation et légende des identifiants D, L et R |
 | `06-limites-et-ameliorations.md` | Limites de la V1 et pistes V2 |
 | `07-preparation-oral.md` | Argumentaire et questions de soutenance |
 | `08-journal-de-bord.md` | Journal narratif daté et modèle pour les séances suivantes |
@@ -25,7 +25,7 @@ Le développement exploratoire est documenté du **20 au 28 octobre 2026** ; les
 - Commits du 25 octobre (créés sur GitHub) : `8c5779f`, `f1ef1cf`.
 - Commits du 28 octobre : `ef00ee4`, `b0decdf`, `4fb1ae8`, `bb83d6a`, `40794ba`.
 - Commits du 11 novembre : voir `03`, section 4 bis.
-- Commits des 17, 18, 22, 24 et 25 novembre : voir `03`, sections 4 ter, 4 quater, 4 quinquies, 4 sexies et 4 septies.
+- Commits des 17, 18, 22, 24, 25 et 30 novembre : voir `03`, sections 4 ter, 4 quater, 4 quinquies, 4 sexies, 4 septies et 4 octies.
 - Ne pas attribuer de hash fictif aux travaux qui n'ont pas de commit identifié.
 - Distinguer **build réussi**, **test automatisé réussi** et **validation fonctionnelle**.
 - Mettre à jour les specs à chaque fonction terminée, avec le hash du commit.
