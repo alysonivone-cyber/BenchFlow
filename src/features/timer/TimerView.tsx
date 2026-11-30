@@ -109,7 +109,7 @@ export function TimerView({
           type="number"
           min="1"
           max="86400"
-          value={duration}
+          value={duration === 0 ? "" : duration}
           onChange={(event) =>
             setDuration(Number(event.target.value))
           }
