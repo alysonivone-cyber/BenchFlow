@@ -1,0 +1,33 @@
+BenchFlow - PDF de test (cas 2 et 8 de 05) - resultats attendus
+Prevus en executant le vrai code de parse() de pdfExtractor.ts sur le texte de ces deux PDF.
+Ce qui compte : ce que l'application affiche vraiment apres l'import. Note les ecarts.
+
+=== 1. test-francais-oignon.pdf (cas 2 : PDF francais) ===
+Titre            : Observation de cellules d'oignon au microscope
+Objectif         : Observer des cellules vegetales et decrire leur forme
+Description      : Protocole pedagogique de demonstration pour tester un PDF en francais
+Materiel (5)     : 1 microscope optique / 2 lames et 2 lamelles de verre / 1 oignon rouge /
+                   50 mL d'eau distillee / 1 goutte de bleu de methylene   (quantites gardees)
+Resultats att.   : Les cellules apparaissent rectangulaires avec un noyau visible
+Duree            : 20 minutes
+4 etapes :
+ 1. Preparer la lame            - duree 5 min (ligne "Duree : 5 minutes")
+ 2. Prelever l'epiderme         - pas de duree ; instructions + "Remarque : manipuler avec precaution"
+ 3. Observer au microscope (10 minutes) - duree 10 min (lue dans le titre ; le titre garde "(10 minutes)")
+ 4. Ranger le materiel          - pas de duree ; instructions + "Attention : se laver les mains"
+
+=== 2. test-warnings-microscope.pdf (cas 8 : avertissements) ===
+Titre            : Warning handling test - onion cell observation
+Objectif         : Check how warnings and safety notes are read
+Materiel (2)     : 1 microscope / 1 glass slide
+3 etapes :
+ 1. Prepare the slide  - instructions : "Warning: handle glass slides carefully" + "Clean the slide..."
+ 2. Observe the sample - instructions : "Safety: keep the microscope on a stable table" + "Observe at low magnification"
+                         ATTENTION : la section "Warnings" (2 puces : "Do not touch the lens...",
+                         "Unplug the lamp...") est IGNOREE -> ces 2 lignes n'apparaissent NULLE PART.
+ 3. Clean up           - instructions : "Store the microscope in its case" + "Caution: wash hands..."
+                         description : "Keep a record of the lens used" (section "Notes")
+
+Si l'ecran correspond : note "reussi" dans 05 (cas 2 et cas 8) avec la date.
+Si les 2 puces de "Warnings" sont bien absentes : c'est la limite deja ecrite dans 06 (confirmee sur un vrai PDF).
+Si l'ecran differe de ce qui est prevu : ne corrige pas le code ; envoie-moi une capture, on l'ecrit dans 06.
