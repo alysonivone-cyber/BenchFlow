@@ -100,7 +100,7 @@ Les erreurs d'extraction ne doivent jamais être masquées par des valeurs inven
 |---|---|---|
 | Fait (11/11) | Timer de session et persistance | Corrigé, test de régression ; test manuel réussi les 18 et 22 novembre |
 | Critique V1 | Exactitude et édition des étapes extraites | Risque de mauvaise compréhension du protocole ; correction d'une étape vérifiée (T11), limites en section 1 |
-| Haute V1 | Sauvegarde notes/sessions et fonctionnement hors ligne | Promesse centrale de l'application ; hors ligne vérifié le 24/11 (T17), à refaire sur le build final |
+| Haute V1 | Sauvegarde notes/sessions et fonctionnement hors ligne | Promesse centrale de l'application ; hors ligne vérifié le 24/11 (T17) et refait sur le build final le 30/11 (T35) |
 | Haute V1 | Tests de régression et gestion d'erreurs | Stabilité de la démonstration |
 | Fait (11/11) | Chargement différé de pdf.js | Avertissement de taille résolu |
 | Fait (25/11) | Écran d'erreur global (extension de TECH-01) | Évite une page blanche ; limites en section 3 |

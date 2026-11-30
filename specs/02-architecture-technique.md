@@ -180,5 +180,5 @@ Les données restent liées au navigateur et à son stockage local. Une suppress
 - [x] Vérifier les versions exactes des dépendances dans `package.json` (plages déclarées relevées le 25 novembre 2026 ; versions installées dans `package-lock.json`).
 - [x] Confirmer les champs et migrations Dexie dans `database.ts` (schéma v1 à v3 et index relevés le 25 novembre 2026).
 - [x] Vérifier la configuration du service worker et les icônes de la PWA (`vite.config.ts` relu le 25 novembre 2026 ; installation T29, hors ligne T17).
-- [x] Tester le fonctionnement hors ligne après un build de production (fait le 24 novembre 2026, voir `05`, T17 ; à refaire sur le build final).
+- [x] Tester le fonctionnement hors ligne après un build de production (fait le 24 novembre 2026, voir `05`, T17 ; refait sur le build final le 30 novembre, T35).
 - [x] Confirmer les fonctionnalités effectivement livrées, sans confondre V1 et V2 (tableau de correspondance cahier, code et tests dans `05`).

@@ -114,7 +114,7 @@ Améliorer la robustesse de l'extraction PDF, ajouter des tests sur plusieurs fo
 - [x] Version stable : code gelé le 30 novembre 2026, tag `v1.0` sur le commit `79ec66a`.
 - [ ] Lancer le build et les tests avant la présentation.
 - [ ] Lancer la démonstration en local : `npm run build` puis `npm run preview -- --port 4173 --strictPort` (l'examen se fait en localhost, sans publication en ligne).
-- [ ] Après le gel du code, réinstaller l'application depuis le build final et refaire un test hors ligne rapide.
+- [x] Après le gel du code, réinstaller l'application depuis le build final et refaire un test hors ligne rapide : fait le 30 novembre 2026 (voir `05`, T35).
 - [ ] Prévoir un protocole de démonstration non sensible.
 - [ ] Vérifier l'ouverture du PDF source et la lisibilité des étapes.
 - [ ] Tester le timer et les notifications dans une session réelle (permission du navigateur).

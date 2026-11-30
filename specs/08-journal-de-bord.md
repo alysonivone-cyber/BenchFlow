@@ -229,7 +229,8 @@ Je n'ai pas fait de commit pendant cette période : j'ai surtout vérifié les s
 - `79ec66a` — `fix(minuteur)` : le champ de durée n'affiche plus de zéro initial (`010`), une ligne dans `TimerView.tsx` ;
 - `20b35fd` — `test(pdf)` : les deux PDF de test et leurs résultats attendus, dans `docs/tests-pdf/` ;
 - `bda62de` — `chore` : `.gitattributes` (`*.pdf binary`), pour que Git ne modifie pas les fins de ligne des PDF ;
-- tag `v1.0` sur `79ec66a`, dernier commit de code, poussé avec les quatre commits.
+- tag `v1.0` sur `79ec66a`, dernier commit de code, poussé avec les quatre commits ;
+- le soir : mise à jour du service worker vers le build final, réinstallation de l'application, puis parcours hors ligne avec le serveur arrêté (T35).
 
 **Problème rencontré :** j'ai d'abord testé Narrator sur la mauvaise pastille (celle de la durée au lieu du bouton rond des étapes). En relisant DT-21 dans `04`, j'ai retrouvé le bon élément, et le test a réussi. Le test a aussi montré que la pastille de durée n'est pas lue par Narrator ; la cause n'est pas identifiée.
 
@@ -237,7 +238,7 @@ Je n'ai pas fait de commit pendant cette période : j'ai surtout vérifié les s
 
 **Tests :** 55 tests unitaires, `tsc -b` et `vite build` réussis après les retouches. Détail dans `specs/05` (T30 à T34).
 
-**Encore à faire :** test hors ligne rapide sur le build final et réinstallation de l'application ; relecture du code, ligne par ligne, pour l'oral.
+**Encore à faire :** relecture du code, ligne par ligne, pour l'oral. Le test hors ligne sur le build final et la réinstallation de l'application ont été faits le soir même (voir `05`, T35).
 
 ## Modèle à réutiliser pour les prochaines séances
 

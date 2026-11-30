@@ -408,7 +408,7 @@ Un build réussi confirme la possibilité de compiler et de générer l'applicat
 - Rejouer à la main, sur ma machine, le timer et les notifications (permission du navigateur, onglet en arrière-plan) : fait le 22 novembre 2026 (voir `05`, T14 et T19).
 - Vérifier le mode hors ligne sur un build de production installé : fait le 24 novembre 2026 sur le build de production servi par `vite preview` (voir `05`, T17), sans installer l'application ; l'installation a été testée séparément le 25 novembre 2026 (voir `05`, T29).
 - Tester l'indépendance des notes entre deux sessions (NOTE-01) : fait le 22 novembre 2026 (voir `05`).
-- Dernier test hors ligne sur le build final, avant le gel du code et le tag v1.0 : à faire (voir `05`).
+- Dernier test hors ligne sur le build final : fait le 30 novembre 2026, sur le build du tag v1.0, avec réinstallation de l'application (voir `05`, T35).
 
 Les résultats seront ajoutés uniquement après exécution effective.
 
