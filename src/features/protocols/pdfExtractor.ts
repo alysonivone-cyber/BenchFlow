@@ -35,6 +35,12 @@ function isTextItem(item: TextItem | TextMarkedContent): item is TextItem {
 }
 function clean(s: string): string { return s.replace(/\u00a0/g, " ").replace(/[ \t]+/g, " ").trim(); }
 function unbullet(s: string): string { return clean(s.replace(/^\s*(?:[•●▪◦\-–]|\d+[.)])\s+/, "")); }
+/**
+ * Drops page furniture, not protocol content: page numbers ("Page 2 of 5", "2/5")
+ * and the fixed header/footer phrases of the BenchFlow test PDFs.
+ * Deliberately narrow: other running headers or footers are not filtered
+ * (known limit, see specs/06).
+ */
 function isNoise(s: string): boolean {
   return /^page\s+\d+(?:\s*(?:\/|of|sur)\s*\d+)?$/i.test(s) ||
     /^\d+\s*\/\s*\d+$/.test(s) ||
