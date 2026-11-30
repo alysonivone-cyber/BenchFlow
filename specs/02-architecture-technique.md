@@ -1,6 +1,6 @@
 # BenchFlow — Architecture technique
 
-> Document de travail pour la soutenance CREA. État documentaire : 25 novembre 2026. Confronté le 25 novembre à `vite.config.ts`, `database.ts`, `package.json` et `pdfExtractor.ts` ; le reste du code (interface, services, timers) sera confronté lors de la relecture ligne par ligne avant la remise finale.
+> Document de travail pour la soutenance CREA. État documentaire : 30 novembre 2026. Confronté au code les 25 et 30 novembre. Relus en entier : `vite.config.ts`, `database.ts`, `package.json`, `pdfExtractor.ts`, `main.tsx`, `Layout.tsx`, `ErrorBoundary.tsx`, `ConfirmDialog.tsx`, `models.ts`, `format.ts`, `protocolService.ts`, `sessionService.ts`, `pdfTitle.ts`, `useWakeLock.ts`, `timerService.ts`, `timerAlerts.ts`, `tabTitle.ts`, `TimerWatcher.tsx`, `useLabTimer.ts`, `TimerView.tsx` et le workflow de CI. Seulement par recherches ciblées (textes, limites, appels de fonctions) : `NewProtocol.tsx`, `ProtocolLibrary.tsx`, `ProtocolDetail.tsx`, `SessionPages.tsx`, `CalculatorPage.tsx`, `calculations.ts`, `App.tsx` et `styles.css`.
 
 ## 1. Objectif architectural
 
@@ -30,13 +30,14 @@ Plages de versions déclarées dans `package.json` (relevées le 25 novembre 202
 
 ## 3. Organisation du code
 
-Arborescence relevée avec `git ls-files src` le 25 novembre 2026 (les fichiers de test sont notés à côté du fichier qu'ils vérifient) :
+Arborescence relevée le 25 novembre 2026 avec `git ls-files src` et recontrôlée le 30 novembre contre le contenu du dossier `src` (les fichiers de test sont notés à côté du fichier qu'ils vérifient) :
 
 ```text
 src/
 ├── App.tsx
 ├── main.tsx                    # enveloppe l'application dans ErrorBoundary
 ├── styles.css                  # jetons Tailwind (@theme), variantes, styles de base
+├── assets/                     # benchflow-logo.png (accueil) et benchflow-emblem.png (barre latérale)
 ├── components/
 │   ├── Layout.tsx              # structure, barre latérale, surveillance globale (TimerWatcher)
 │   ├── ConfirmDialog.tsx       # confirmation avec <dialog> natif
@@ -51,6 +52,7 @@ src/
 │   └── models.ts
 ├── utils/
 │   └── format.ts               # twoDigits, formatClock ; format.test.ts
+├── vite-env.d.ts               # déclaration de types de Vite (une ligne)
 └── features/
     ├── protocols/
     │   ├── ProtocolLibrary.tsx
@@ -155,7 +157,7 @@ Session + Step ID → ensureTimer() → IndexedDB (une transaction : lecture + c
 
 L'usage d'une échéance (`endsAt`) évite que le décompte dépende uniquement de la fréquence des rafraîchissements de l'interface.
 
-**Fin de minuterie (NOTIF-01) :** quand l'état passe de `running` à `finished` pendant que l'application est ouverte (surveillé par `TimerWatcher`, monté dans `Layout`, donc sur toutes les pages : DT-20), `alertTimerFinished()` affiche une bannière, joue trois bips (Web Audio, débloqué par le clic sur Start) et, si l'utilisateur a accepté la permission, envoie une notification système via le service worker. Sans backend ni serveur push, **aucune alerte ne peut partir si l'application est complètement fermée** ; à la réouverture, un timer terminé depuis moins de 5 minutes déclenche l'alerte (bandeau et bips) ; au-delà, il s'affiche simplement terminé, sans alerte (DT-20). Le titre de l'onglet du navigateur affiche le temps restant du timer qui se termine le plus tôt (DT-22). Si les notifications système sont bloquées par le navigateur, la bannière et le son restent actifs et un message l'explique (voir `05`, T27).
+**Fin de minuterie (NOTIF-01) :** quand l'état passe de `running` à `finished` pendant que l'application est ouverte (surveillé par `TimerWatcher`, monté dans `Layout`, donc sur toutes les pages : DT-20), `alertTimerFinished()` affiche une bannière, joue trois bips (Web Audio, débloqué par le clic sur Start) et, si l'utilisateur a accepté la permission, envoie une notification système via le service worker (ou, si aucun service worker n'est enregistré, avec `new Notification`). Sans backend ni serveur push, **aucune alerte ne peut partir si l'application est complètement fermée** ; à la réouverture, un timer terminé depuis moins de 5 minutes déclenche l'alerte (bandeau toujours ; bips seulement si le navigateur autorise le son, voir `06`, section 4) ; au-delà, il s'affiche simplement terminé, sans alerte (DT-20). Le titre de l'onglet du navigateur affiche le temps restant du timer qui se termine le plus tôt (DT-22). Si les notifications système sont bloquées par le navigateur, la bannière et le son restent actifs et un message l'explique (voir `05`, T27).
 
 ### Écran d'erreur et écran allumé (extensions du 25 novembre)
 
