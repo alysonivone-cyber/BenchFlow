@@ -128,7 +128,9 @@ Un build réussi a été observé le 28 octobre 2026. Pour les tests futurs, con
 | Commentaire d'`isNoise` | Commit `2f9e428` : 6 lignes de commentaire, aucune ligne de code modifiée |
 | Après les retouches | `npm.cmd run test` : 55 tests réussis ; `npm.cmd run build` : réussi |
 | Mise à jour, réinstallation et hors ligne sur le build final (TECH-04, TECH-02) | Réussi à la main le 30/11 (Edge, build de production du tag `v1.0`, `localhost:4173`). Mise à jour : au premier chargement, l'ancien service worker servait encore l'ancien build (champ de durée affichant `015`) ; après deux rechargements, le nouveau build (`index-DAQBc3NP.js`) est actif (champ `15`). Réinstallation : application désinstallée (données conservées) puis réinstallée. Hors ligne : serveur de preview arrêté et outils de développement en mode « Hors ligne », application rouverte dans sa fenêtre : 9 requêtes servies par le service worker, 0 o transféré. Parcours sans réseau : bibliothèque, protocole, session et étape, calculatrice et minuteur, import de `test-francais-oignon.pdf` (4 étapes), tout fonctionne |
-| Pas encore testé | Téléphone, autres navigateurs, échec d'écriture isolé (TECH-01), PDF en colonnes ou en tableaux |
+| Téléphone (déclaré par l'étudiante) | Chrome sur téléphone, application ouverte via le réseau local : ouverture, installation et mode hors ligne ont fonctionné. Modèle du téléphone, adresse utilisée et détails du parcours non consignés au moment du test |
+| Chrome sur ordinateur | Chromium 158 (navigation privée) : l'application s'affiche et se charge normalement à `localhost:4173` pendant l'audit Lighthouse ; pas de parcours fonctionnel complet dans ce navigateur |
+| Pas encore testé | Safari et Firefox, parcours complet dans Chrome, échec d'écriture ou de stockage isolé (TECH-01 : le protocole inconnu de T30 relève de TECH-04), PDF en colonnes ou en tableaux |
 
 ## 4. Matrice de tests fonctionnels
 
@@ -169,6 +171,7 @@ Un build réussi a été observé le 28 octobre 2026. Pour les tests futurs, con
 | T33 | Lire une étape avec un lecteur d'écran (DT-21) | Nom, action et état du bouton annoncés | Réussi à la main le 30/11 (Narrator, Edge) : « Open step » / « Close step », réduit / développé. La pastille de durée n'est pas lue : voir `06` |
 | T34 | Audit Lighthouse (D-01, D-04) | Rapport d'accessibilité et de performance | Réalisé le 30/11 : 88, 95, 100 et 83 ; aucun correctif ; voir `06` |
 | T35 | Mise à jour du service worker, réinstallation de l'application et hors ligne sur le build final | Le nouveau build remplace l'ancien ; l'application réinstallée s'ouvre et fonctionne sans serveur | Réussi à la main le 30/11 (Edge, build de production du tag `v1.0`, `localhost:4173`). Mise à jour : au premier chargement, l'ancien service worker servait encore l'ancien build (champ de durée affichant `015`) ; après deux rechargements, le nouveau build (`index-DAQBc3NP.js`) est actif (champ `15`). Réinstallation : application désinstallée (données conservées) puis réinstallée. Hors ligne : serveur de preview arrêté et outils de développement en mode « Hors ligne », application rouverte dans sa fenêtre : 9 requêtes servies par le service worker, 0 o transféré. Parcours sans réseau : bibliothèque, protocole, session et étape, calculatrice et minuteur, import de `test-francais-oignon.pdf` (4 étapes), tout fonctionne |
+| T36 | Utiliser l'application sur un téléphone (ouverture, installation, hors ligne) | L'application s'ouvre, s'installe et fonctionne sans réseau | Réussi le 30/11 d'après l'étudiante (Chrome sur téléphone, réseau local) ; modèle du téléphone et détails du parcours non consignés |
 
 ## 5. Cas de test spécifiques au lecteur PDF
 

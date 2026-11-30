@@ -65,7 +65,7 @@ Browser data (IndexedDB, caches) is separate for each port. To avoid a silent sw
 ## Still to implement / validate before final V1 submission
 
 - **NOTIF-01:** implemented (in-app banner, beeps, permission-based system notification). A fully closed app cannot alert, because there is no backend/push server. Tested manually in Edge on desktop (permission granted and blocked); real devices still to test.
-- **TECH-04:** offline acceptance tested manually in Edge on 24 November (production build, server stopped), and again on 30 November on the final build after reinstalling the app; other browsers and devices still to test.
+- **TECH-04:** offline acceptance tested manually in Edge on 24 November (production build, server stopped), and again on 30 November on the final build after reinstalling the app; on 30 November the app also loaded in Chrome and was tried on a phone (open, install and offline, as declared by the student; see `specs/05`, T36). Safari and Firefox are not tested.
 - **TECH-01:** a global error screen replaces a blank page when rendering fails, and clearing the whole storage was tested; an isolated write failure (for example a full quota) was not provoked.
 - **TIME-01:** device/browser testing when backgrounded or fully closed; never promise a notification while fully closed. Closing and reopening Edge was tested on 22 November (a timer finished within 5 minutes gives a caught-up alert).
 - **NOTE-01:** note isolation between two sessions of the same protocol was verified manually on 22 November; no automated integration test.

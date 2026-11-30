@@ -43,7 +43,7 @@ PDF.js lit la couche texte du document. Un parseur local tente ensuite d'identif
 
 ### Pourquoi ne pas utiliser Gemini ?
 
-La V1 doit respecter une architecture sans backend. Une clé API insérée dans le code client serait exposée. De plus, une extraction locale permet de fonctionner sans envoyer les protocoles à un service distant. Le choix implique cependant des limites de compréhension documentaire.
+La V1 doit respecter une architecture sans backend. Une clé API insérée dans le code client serait exposée. De plus, une extraction locale permet de fonctionner sans envoyer les protocoles à un service distant. Le choix implique cependant des limites de compréhension documentaire : le programme cherche des mots-clés d'intitulés dans le PDF. L'enseignant a jugé cette explication satisfaisante lors d'un échange oral.
 
 ### Peut-on lire tous les PDF ?
 
@@ -148,6 +148,6 @@ Améliorer la robustesse de l'extraction PDF, ajouter des tests sur plusieurs fo
 
 **À quoi sert l'intégration continue ?** « Un workflow GitHub Actions construit l'application et lance les tests automatiques (55 aujourd'hui) à chaque push sur `main`, sous Linux avec Node 22. La première exécution a réussi en 30 secondes : cela montre que le projet se construit sur une machine propre. »
 
-**L'application est-elle installable (TECH-02) ?** « Le 25 novembre, sur le build de production, Edge a proposé l'installation et l'application s'est ouverte dans sa propre fenêtre, avec ses données. Je ne l'ai pas testée sur téléphone ni dans d'autres navigateurs. »
+**L'application est-elle installable (TECH-02) ?** « Le 25 novembre, sur le build de production, Edge a proposé l'installation et l'application s'est ouverte dans sa propre fenêtre, avec ses données. Le 30 novembre, j'ai aussi essayé sur mon téléphone (Chrome) : ouverture, installation et mode hors ligne ont fonctionné, mais je n'ai pas noté le modèle ni les détails ; je ne l'ai pas testée dans Safari ni dans Firefox. »
 
 **Que se passe-t-il si le stockage échoue (TECH-01) ?** « J'ai testé l'effacement complet du stockage : l'application redémarre proprement avec les protocoles de démonstration. Je n'ai pas provoqué un échec d'écriture isolé, comme un quota plein : c'est une limite que je documente dans `06`. »

@@ -76,7 +76,7 @@
 
 ## 6. Compatibilité et accessibilité
 
-**À vérifier :** navigation au clavier sur les écrans autres que la liste des étapes, lecteur d'écran sur d'autres écrans que ceux essayés le 30 novembre, autres navigateurs et vrai téléphone (l'installation n'a été testée que dans Edge).
+**À vérifier :** navigation au clavier sur les écrans autres que la liste des étapes, lecteur d'écran sur d'autres écrans que ceux essayés le 30 novembre, Safari, Firefox et un parcours complet dans Chrome ; sur ordinateur, l'installation n'a été testée que dans Edge ; sur téléphone, un essai (ouverture, installation et hors ligne, Chrome) est déclaré par l'étudiante le 30 novembre, sans modèle ni détails consignés (voir `05`, T36).
 
 **Audit Lighthouse et lecteur d'écran du 30 novembre :** Accessibility 95. Le seul point signalé est le contraste de deux textes secondaires de la page d'accueil (`p.text-muted`, la phrase sous le titre de bienvenue, et `p.text-hint`, la ligne sous le bouton ; couleurs définies dans `styles.css`, partagées par plusieurs écrans) : non corrigé avant le gel, car changer ces couleurs modifie l'aspect de l'application. Avec Narrator (Windows, voix française), le bouton de chaque étape est annoncé avec son nom, « Open step » ou « Close step », et son état (réduit ou développé) ; les pastilles « Materials (… items) » et « … steps completed » sont lues, mais la pastille de durée (« ~ N min », « ~ — min ») est sautée : cause non identifiée, les quatre pastilles utilisent le même composant `Chip`. La voix française lit un texte anglais (la page déclare `lang="en"`).
 

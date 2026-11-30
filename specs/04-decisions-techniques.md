@@ -60,6 +60,8 @@ La date d'un commit est celle de l'enregistrement, pas celle de l'écriture du c
 
 **Compromis :** l'ordre de lecture peut être incorrect sur les PDF complexes, les tableaux, les colonnes ou les scans. Une expression régulière ne comprend pas le sens scientifique d'un protocole.
 
+**Pourquoi des mots-clés :** sans backend, une clé API (par exemple celle d'un modèle de langage) ne pourrait pas rester secrète dans le code du navigateur. L'extraction repose donc sur des mots-clés d'intitulés (matériel, étapes, notes, avertissements…) cherchés dans le texte du PDF, ce qui limite les formats reconnus. D'après l'étudiante, l'enseignant a jugé cette explication satisfaisante lors d'un échange oral, non daté et non consigné à l'époque.
+
 **Règle de qualité :** toujours proposer une vérification et une correction humaines avant enregistrement. Ne pas inventer les volumes, durées, températures ou réactifs manquants.
 
 ## DT-06 — Préserver le PDF original
