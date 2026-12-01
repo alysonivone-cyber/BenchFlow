@@ -248,6 +248,8 @@ Je n'ai pas fait de commit pendant cette période : j'ai surtout vérifié les s
 
 **Relecture du code (suite) :** `NewProtocol.tsx`, `ProtocolLibrary.tsx`, `ProtocolDetail.tsx`, `SessionPages.tsx`, `CalculatorPage.tsx`, `calculations.ts`, `App.tsx`, `styles.css` et huit petits fichiers ont été lus en entier et comparés aux specs. Aucune contradiction ; trois comportements n'étaient pas documentés (refus de la calculatrice, formulaire d'ajout, navigation d'une session : ajoutés dans `02` et `06`) et deux limites sont notées dans `06` (échec d'enregistrement d'une note sans blocage du changement d'étape, type MIME d'un PDF). Le code n'est pas modifié.
 
+**Fichiers de test :** les neuf fichiers `*.test.ts` ont été lus en entier ; les 55 tests sont retrouvés (1 + 6 + 2 + 7 + 6 + 5 + 13 + 6 + 9), conformes à `05`. Précision ajoutée dans `05` et `07` : aucun test automatique ne couvre l'extracteur de PDF, les écrans ni les hooks (vérifiés à la main).
+
 **Tableau des tests :** relu ; seules les lignes T10, T20, T21 et T25 ont été corrigées.
 
 **Encore à faire :** préparation de l'oral (site de révision, présentation, questions du jury).
