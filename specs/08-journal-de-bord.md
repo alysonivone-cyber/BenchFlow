@@ -246,7 +246,11 @@ Je n'ai pas fait de commit pendant cette période : j'ai surtout vérifié les s
 
 **Fichiers concernés :** `specs/00`, `04`, `05`, `06`, `07` et ce journal. Aucune modification de code : le tag `v1.0` reste sur le commit `79ec66a`.
 
-**Encore à faire :** relecture du tableau des tests, préparation de l'oral (site de révision, présentation, questions du jury).
+**Relecture du code (suite) :** `NewProtocol.tsx`, `ProtocolLibrary.tsx`, `ProtocolDetail.tsx`, `SessionPages.tsx`, `CalculatorPage.tsx`, `calculations.ts`, `App.tsx`, `styles.css` et huit petits fichiers ont été lus en entier et comparés aux specs. Aucune contradiction ; trois comportements n'étaient pas documentés (refus de la calculatrice, formulaire d'ajout, navigation d'une session : ajoutés dans `02` et `06`) et deux limites sont notées dans `06` (échec d'enregistrement d'une note sans blocage du changement d'étape, type MIME d'un PDF). Le code n'est pas modifié.
+
+**Tableau des tests :** relu ; seules les lignes T10, T20, T21 et T25 ont été corrigées.
+
+**Encore à faire :** préparation de l'oral (site de révision, présentation, questions du jury).
 
 ## Modèle à réutiliser pour les prochaines séances
 

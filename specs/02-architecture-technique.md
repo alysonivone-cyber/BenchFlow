@@ -1,6 +1,6 @@
 # BenchFlow — Architecture technique
 
-> Document de travail pour la soutenance CREA. État documentaire : 30 novembre 2026. Confronté au code les 25 et 30 novembre. Relus en entier : `vite.config.ts`, `database.ts`, `package.json`, `pdfExtractor.ts`, `main.tsx`, `Layout.tsx`, `ErrorBoundary.tsx`, `ConfirmDialog.tsx`, `models.ts`, `format.ts`, `protocolService.ts`, `sessionService.ts`, `pdfTitle.ts`, `useWakeLock.ts`, `timerService.ts`, `timerAlerts.ts`, `tabTitle.ts`, `TimerWatcher.tsx`, `useLabTimer.ts`, `TimerView.tsx` et le workflow de CI. Seulement par recherches ciblées (textes, limites, appels de fonctions) : `NewProtocol.tsx`, `ProtocolLibrary.tsx`, `ProtocolDetail.tsx`, `SessionPages.tsx`, `CalculatorPage.tsx`, `calculations.ts`, `App.tsx` et `styles.css`.
+> Document de travail pour la soutenance CREA. État documentaire : 1er décembre 2026. Confronté au code les 25 et 30 novembre et le 1er décembre. Relus en entier : `vite.config.ts`, `database.ts`, `package.json`, `pdfExtractor.ts`, `main.tsx`, `Layout.tsx`, `ErrorBoundary.tsx`, `ConfirmDialog.tsx`, `models.ts`, `format.ts`, `protocolService.ts`, `sessionService.ts`, `pdfTitle.ts`, `useWakeLock.ts`, `timerService.ts`, `timerAlerts.ts`, `tabTitle.ts`, `TimerWatcher.tsx`, `useLabTimer.ts`, `TimerView.tsx` et le workflow de CI. Relus aussi en entier le 1er décembre : `NewProtocol.tsx`, `ProtocolLibrary.tsx`, `ProtocolDetail.tsx`, `SessionPages.tsx`, `CalculatorPage.tsx`, `calculations.ts`, `App.tsx`, `styles.css`, `Chip.tsx`, `ui.ts`, `data/protocols.ts` (les trois protocoles de démonstration), `DeleteProtocolButton.tsx`, `useDeleteProtocol.tsx`, `GlobalTimer.tsx`, `TimerPanel.tsx` et `sessionLabel.ts`. Les neuf fichiers de test (`*.test.ts`) n'ont pas été relus ligne par ligne pour cette documentation.
 
 ## 1. Objectif architectural
 
@@ -142,6 +142,12 @@ Enregistrement du protocole et du PDF source dans IndexedDB
 ```
 
 **Point essentiel :** le parseur actuel repose sur des règles de lecture et des expressions régulières, et non sur une compréhension sémantique universelle. Il ne faut pas présenter son résultat comme une interprétation parfaite de tous les PDF. Les scans sans couche texte nécessiteraient une solution OCR, non garantie dans la V1.
+
+**Formulaire d'ajout (`NewProtocol.tsx`) :** « Generate Steps from PDF » remplace les étapes du formulaire ; si une étape contient déjà du texte, une confirmation (`window.confirm`) est demandée d'abord. Les autres champs déjà remplis sont conservés : seuls les champs vides sont complétés par le contenu extrait, et le titre vient du PDF ou, à défaut, du nom du fichier. À l'enregistrement, le formulaire exige un titre et, pour chaque étape, un titre et au moins une instruction ; les durées doivent être des nombres positifs ou nuls ; le PDF doit faire moins de 15 Mo. Une durée de protocole vide devient « Variable ». L'identifiant est `custom-` suivi d'un UUID.
+
+### Navigation dans une session
+
+« Next Step » enregistre la note de l'étape puis la progression ; à la dernière étape le bouton devient « Complete Experiment », la session passe à `completed` et l'application revient à la liste. « Previous Step » enregistre la note et remet le statut à `in-progress`, même pour une session déjà terminée. « Save and Exit » met la session en pause (`paused`), sauf si elle est terminée. La liste des sessions n'affiche pas une session dont le protocole n'existe plus.
 
 ### Minuterie d'une étape
 
