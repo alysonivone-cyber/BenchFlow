@@ -240,6 +240,14 @@ Je n'ai pas fait de commit pendant cette période : j'ai surtout vérifié les s
 
 **Encore à faire :** relecture du code, ligne par ligne, pour l'oral. Le test hors ligne sur le build final et la réinstallation de l'application ont été faits le soir même (voir `05`, T35).
 
+## 1er décembre 2026 — Tests manuels de T20, T21 et T25, précision sur T10
+
+**Travail effectué :** tests manuels refaits par l'étudiante : suppression d'un protocole avec sessions (T20), suppression puis restauration d'une démonstration (T21) et écran allumé pendant une session sur téléphone (T25). Tout a fonctionné ; les détails du parcours, le navigateur et le modèle du téléphone n'ont pas été consignés au moment du test. Précision ajoutée sur T10 : sans backend ni clé d'API, l'application ne peut pas analyser de vrais protocoles longs avec images, d'où l'extraction par mots-clés français et anglais (conversation du 25 novembre avec l'enseignant, d'après l'étudiante).
+
+**Fichiers concernés :** `specs/00`, `04`, `05`, `06`, `07` et ce journal. Aucune modification de code : le tag `v1.0` reste sur le commit `79ec66a`.
+
+**Encore à faire :** relecture du tableau des tests, préparation de l'oral (site de révision, présentation, questions du jury).
+
 ## Modèle à réutiliser pour les prochaines séances
 
 ### [Date] — [Fonctionnalité ou correction]

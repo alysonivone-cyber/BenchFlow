@@ -25,7 +25,7 @@
 - les photos, schémas, tableaux et formules sous forme d'image : seul le texte est lu, et le PDF d'origine reste consultable depuis le protocole ;
 - les PDF scannés (images sans texte) : l'application affiche un message d'erreur, il n'y a pas d'OCR (test T05 dans `05`) ;
 - les fichiers invalides ou trop lourds : un fichier texte renommé en .pdf est refusé (« Invalid PDF structure. »), de même qu'un PDF de plus de 15 Mo (« Select a PDF smaller than 15 MB. ») ; tests T06 et T07 dans `05` ;
-- les mises en page en colonnes ou en tableaux : l'ordre des lignes peut être mélangé ;
+- les mises en page en colonnes ou en tableaux : l'ordre des lignes peut être mélangé (non testé) ; plus largement, sans backend ni clé d'API, l'application n'est pas conçue pour analyser de vrais protocoles de laboratoire longs, avec images : d'où l'extraction par mots-clés français et anglais (voir `04`, « Pourquoi des mots-clés »), limite évoquée avec l'enseignant le 25 novembre d'après l'étudiante ;
 - les étapes non numérotées ou numérotées dans un autre style : si aucune étape fiable n'est trouvée, l'application le dit et invite à saisir les étapes à la main ;
 - les avertissements présentés comme une section (« Warnings », « Safety », « Precautions », « References », « Appendix », « Quality control ») : l'intitulé ouvre une section volontairement ignorée, dont les lignes ne sont pas importées jusqu'à l'étape suivante ; seules les lignes commençant par l'un des mots de la liste ci-dessus, au singulier et suivi de deux-points (« Warning: », « Safety: », « Caution: », « Remarque : », « Attention : »…), sont conservées : « Safety: » avec deux-points est donc une ligne conservée, alors que « Safety » ou « Cautions » seuls ouvrent une section ignorée. Confirmé sur un PDF de test le 30 novembre (cas 8 dans `05`, T32) : les deux puces placées sous un intitulé « Warnings » isolé ne sont importées nulle part ;
 - une liste numérotée à l'intérieur d'une étape : un élément qui porte le numéro attendu pour l'étape suivante et ne se termine pas par un point est pris pour une nouvelle étape ;
@@ -76,7 +76,7 @@
 
 ## 6. Compatibilité et accessibilité
 
-**À vérifier :** navigation au clavier sur les écrans autres que la liste des étapes, lecteur d'écran sur d'autres écrans que ceux essayés le 30 novembre, Safari, Firefox et un parcours complet dans Chrome ; sur ordinateur, l'installation n'a été testée que dans Edge ; sur téléphone, un essai (ouverture, installation et hors ligne, Chrome) est déclaré par l'étudiante le 30 novembre, sans modèle ni détails consignés (voir `05`, T36).
+**À vérifier :** navigation au clavier sur les écrans autres que la liste des étapes, lecteur d'écran sur d'autres écrans que ceux essayés le 30 novembre, Safari, Firefox et un parcours complet dans Chrome ; sur ordinateur, l'installation n'a été testée que dans Edge ; sur téléphone, un essai (ouverture, installation et hors ligne, Chrome) est déclaré par l'étudiante le 30 novembre, sans modèle ni détails consignés (voir `05`, T36) ; l'écran allumé pendant une session (T25) a aussi été constaté sur téléphone le 1er décembre, d'après l'étudiante.
 
 **Audit Lighthouse et lecteur d'écran du 30 novembre :** Accessibility 95. Le seul point signalé est le contraste de deux textes secondaires de la page d'accueil (`p.text-muted`, la phrase sous le titre de bienvenue, et `p.text-hint`, la ligne sous le bouton ; couleurs définies dans `styles.css`, partagées par plusieurs écrans) : non corrigé avant le gel, car changer ces couleurs modifie l'aspect de l'application. Avec Narrator (Windows, voix française), le bouton de chaque étape est annoncé avec son nom, « Open step » ou « Close step », et son état (réduit ou développé) ; les pastilles « Materials (… items) » et « … steps completed » sont lues, mais la pastille de durée (« ~ N min », « ~ — min ») est sautée : cause non identifiée, les quatre pastilles utilisent le même composant `Chip`. La voix française lit un texte anglais (la page déclare `lang="en"`).
 
@@ -84,7 +84,7 @@
 
 **Calculatrice (CALC-01) :** dilution simple C₁V₁ = C₂V₂ et conversion de volumes, comme le prévoit le cahier. Unités : concentrations en mg/mL, µg/mL et g/L ; volumes en µL et mL. Pas de molarité, de dilution en série ni d'autres unités. L'écran rappelle que le calculateur ne couvre que les dilutions simples et qu'il faut toujours vérifier le protocole et les unités. Test T16 dans `05`.
 
-**Écran allumé (L-01) :** l'API Screen Wake Lock manque dans certains navigateurs et exige `localhost` ou HTTPS. Sans elle, l'écran peut s'éteindre ; le reste de l'application fonctionne.
+**Écran allumé (L-01) :** l'API Screen Wake Lock manque dans certains navigateurs et exige `localhost` ou HTTPS. Sans elle, l'écran peut s'éteindre ; le reste de l'application fonctionne. Vérifié dans Edge le 25 novembre et sur un téléphone le 1er décembre (d'après l'étudiante : l'écran est resté allumé pendant toute une session) ; Safari et Firefox non testés.
 
 **Évolutions :** audit d'accessibilité, tests multi-appareils et retours d'utilisateurs en laboratoire.
 

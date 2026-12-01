@@ -1,6 +1,6 @@
 # BenchFlow — Index des spécifications complémentaires
 
-**État documentaire : 30 novembre 2026**  
+**État documentaire : 1er décembre 2026**  
 Ce dossier complète le README et le cahier des fonctionnalités **déjà rédigés**, sans les remplacer.
 
 | Document | Contenu |

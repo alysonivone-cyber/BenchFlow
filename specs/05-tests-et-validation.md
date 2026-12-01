@@ -132,6 +132,14 @@ Un build réussi a été observé le 28 octobre 2026. Pour les tests futurs, con
 | Chrome sur ordinateur | Chromium 158 (navigation privée) : l'application s'affiche et se charge normalement à `localhost:4173` pendant l'audit Lighthouse ; pas de parcours fonctionnel complet dans ce navigateur sur mon poste (un script automatisé avait déjà exercé les minuteurs dans Chrome le 18 novembre, dans l'environnement de l'assistant, voir plus haut) |
 | Pas encore testé | Safari et Firefox, parcours complet dans Chrome, échec d'écriture ou de stockage isolé (TECH-01 : le protocole inconnu de T30 relève de TECH-04), PDF en colonnes ou en tableaux |
 
+### Résultats du 1er décembre 2026 (tests manuels déclarés par l'étudiante)
+
+| Vérification | Résultat |
+|---|---|
+| T20 et T21 (suppression d'un protocole avec sessions ; suppression puis restauration d'une démonstration) | Refaits à la main : tout a fonctionné. Détails du parcours non consignés |
+| T25 (écran allumé) sur téléphone | L'écran est resté allumé tout au long d'une session. Navigateur, modèle du téléphone et durée non consignés |
+| Code | Aucune modification de code : tag `v1.0` inchangé |
+
 ## 4. Matrice de tests fonctionnels
 
 | ID | Scénario | Résultat attendu | Statut |
@@ -145,7 +153,7 @@ Un build réussi a été observé le 28 octobre 2026. Pour les tests futurs, con
 | T07 | Importer un PDF dépassant 15 Mo | Rejet avec message compréhensible | Réussi à la main le 25/11 (fichier de 16 864 688 octets) : refus avec « Select a PDF smaller than 15 MB. » |
 | T08 | PDF avec sections Objectif/Matériel/Résultats | Les champs globaux sont correctement affectés | Réussi à la main (22/11, PDF vitamine C) |
 | T09 | PDF avec étapes numérotées | Chaque instruction reste rattachée à la bonne étape | Réussi à la main (22/11, PDF vitamine C : chaque instruction sous la bonne étape) |
-| T10 | PDF avec retours à la ligne, colonnes ou tableaux | Le résultat est vérifié ; limites signalées | Réussi à la main le 25/11 sur deux PDF multipages (fraises : 4 pages ; vitamine C : 2 pages) avec coupure de page au milieu d'une étape et pieds de page répétés : 6 étapes extraites et correctement rattachées pour chacun. Colonnes et tableaux non testés : limite documentée dans `06` |
+| T10 | PDF avec retours à la ligne, colonnes ou tableaux | Le résultat est vérifié ; limites signalées | Réussi à la main le 25/11 sur deux PDF multipages (fraises : 4 pages ; vitamine C : 2 pages) avec coupure de page au milieu d'une étape et pieds de page répétés : 6 étapes extraites et correctement rattachées pour chacun. Colonnes et tableaux non testés : limite documentée dans `06`. Raison de fond, d'après l'étudiante (conversation du 25/11 avec l'enseignant) : sans backend ni clé d'API, l'application ne peut pas analyser de vrais protocoles de laboratoire longs, avec images ; l'extraction repose donc sur des mots-clés français et anglais (voir `04`, « Pourquoi des mots-clés ») |
 | T11 | Corriger une étape extraite | La correction est enregistrée et réaffichée | Réussi à la main le 25/11 : étape corrigée après l'extraction, enregistrée puis réaffichée |
 | T12 | Démarrer une session | L'étape active s'affiche | Réussi à la main (22/11, scénario du test 1) |
 | T13 | Enregistrer des notes | Les notes sont retrouvées après rechargement | Réussi à la main (22/11 : note conservée après la fermeture complète du navigateur, scénario du test 1) |
@@ -155,12 +163,12 @@ Un build réussi a été observé le 28 octobre 2026. Pour les tests futurs, con
 | T17 | Passer hors ligne après mise en cache | Interface et données locales restent accessibles | Réussi le 24/11 (build de production, `vite preview`, Edge) : chargement hors ligne et test strict serveur arrêté ; défaut d'icône trouvé et corrigé (`d0344ea`) |
 | T18 | Effacer le stockage local dans un environnement de test | Perte des données expliquée et comportement maîtrisé | Réussi à la main le 25/11 (build de production, localhost:4173) : effacement complet (IndexedDB, caches, service worker) puis rechargement ; l'application redémarre avec les trois protocoles de démonstration, sans session (message « No saved sessions yet. »), logo présent, aucune page blanche |
 | T19 | Fin d'un timer (application ouverte) | Bannière, bips, notification si permission accordée | Tests unitaires réussis ; bannière et bips vérifiés à la main les 18 et 22 novembre ; notification système vue le 22 novembre après avoir accordé la permission dans Edge (la demande de permission n'apparaît qu'à la première utilisation) ; avec deux timers à la suite, chaque fin de timer a bien affiché sa notification |
-| T20 | Supprimer un protocole avec sessions | Confirmation, suppression des sessions, notes et timers | Réussi (test automatisé et script) |
-| T21 | Supprimer puis restaurer un protocole de démonstration | Masqué puis de nouveau visible | Réussi (test automatisé et script) |
+| T20 | Supprimer un protocole avec sessions | Confirmation, suppression des sessions, notes et timers | Réussi (test automatisé et script) ; refait à la main le 01/12, d'après l'étudiante : tout a fonctionné, détails du parcours non consignés |
+| T21 | Supprimer puis restaurer un protocole de démonstration | Masqué puis de nouveau visible | Réussi (test automatisé et script) ; refait à la main le 01/12, d'après l'étudiante : tout a fonctionné, détails du parcours non consignés |
 | T22 | Importer un PDF hors ligne (build de production) | L'analyse fonctionne | Réussi le 11/11 (script) après ajout de `.mjs` au précache |
 | T23 | Nom lisible d'une session | Affichage `AAAAMMJJ-HHmm · Titre`, sans changer l'id | Réussi (5 tests unitaires + script, 11/11) ; précision du 22/11 : heure de début avec secondes dans la liste des sessions (1 test ajouté) |
 | T24 | Erreur d'affichage de l'interface | Écran de récupération au lieu d'une page blanche | Réussi à la main le 25/11 (erreur provoquée temporairement) ; 1 test unitaire de l'état d'erreur |
-| T25 | Garder l'écran allumé pendant une session | Verrou pris à l'ouverture, relâché en quittant la page, repris au retour dans l'onglet | Réussi à la main le 25/11 (Edge, `localhost`, journal de console) ; pas de test automatique ; téléphone non testé |
+| T25 | Garder l'écran allumé pendant une session | Verrou pris à l'ouverture, relâché en quittant la page, repris au retour dans l'onglet | Réussi à la main le 25/11 (Edge, `localhost`, journal de console) ; réussi aussi sur téléphone le 01/12, d'après l'étudiante : l'écran est resté allumé pendant toute une session (navigateur, modèle et durée non consignés) ; pas de test automatique |
 | T26 | Intégration continue | Build et tests réussis sur une machine propre | Réussi le 25/11 (GitHub Actions, exécution n° 1, 30 secondes) |
 | T27 | Notifications système bloquées dans le navigateur (cahier NOTIF-01) | Alerte dans l'application ; le blocage est expliqué | Réussi à la main le 25/11 (Edge) : bannière « Timer ... is complete » affichée et message « System notifications are blocked: the in-app alert and sound remain active. » ; avec le son du site également bloqué, même affichage (l'audio est alors coupé par le navigateur) |
 | T28 | Terminer une session (cahier WORK-01) | Progression 4/4 et état terminé | Réussi à la main le 25/11 : bouton « Complete Experiment » à la dernière étape ; la liste affiche « Completed · Step 4/4 · 100% » avec « View Session » à la place de « Resume Session » |
